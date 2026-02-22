@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python for Data Analysis Concept Atlas (Ch. 2-10)</title>
+  <meta name="description" content="Interactive infographic-style concept atlas for Python for Data Analysis chapters 2-10 with expandable guides and quick syntax cards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="hero shell">
+    <div class="hero__left">
+      <p class="eyebrow">Interactive Infographic / GitHub Pages Ready</p>
+      <h1>Python for Data Analysis<br>Concept Atlas</h1>
+      <p class="hero__subtitle">
+        Chapters 2-10 mapped into quick syntax cards with click-to-expand explanations, examples, and practical usage notes.
+      </p>
+      <div class="hero__stats" id="heroStats" aria-live="polite"></div>
+    </div>
+    <div class="hero__right panel">
+      <div class="controls">
+        <label class="field">
+          <span>Search syntax / concept</span>
+          <input id="searchInput" type="search" placeholder="e.g. groupby, .loc, merge, fillna" autocomplete="off">
+        </label>
+
+        <div class="control-row">
+          <button id="resetFiltersBtn" class="btn btn--ghost" type="button">Reset Filters</button>
+          <button id="denseModeBtn" class="btn btn--ghost" type="button" aria-pressed="false">Dense Mode</button>
+          <button id="expandAllBtn" class="btn" type="button">Expand Visible</button>
+          <button id="collapseAllBtn" class="btn btn--ghost" type="button">Collapse Visible</button>
+        </div>
+
+        <section aria-labelledby="chapterFilterHeading">
+          <div class="row-head">
+            <h2 id="chapterFilterHeading">Chapters</h2>
+            <button id="toggleAllChaptersBtn" class="text-btn" type="button">Select / Clear All</button>
+          </div>
+          <div id="chapterFilters" class="chip-row"></div>
+        </section>
+
+        <section aria-labelledby="tagFilterHeading">
+          <div class="row-head">
+            <h2 id="tagFilterHeading">Skill Tags</h2>
+            <button id="clearTagsBtn" class="text-btn" type="button">Clear Tags</button>
+          </div>
+          <div id="tagFilters" class="chip-row chip-row--tags"></div>
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell layout">
+    <section class="panel overview" aria-labelledby="overviewHeading">
+      <div class="row-head row-head--tight">
+        <h2 id="overviewHeading">Chapter Overview Map</h2>
+        <span id="visibleCountPill" class="pill pill--muted"></span>
+      </div>
+      <p class="overview__hint">
+        Click a chapter tile to filter. Click any concept card to open the side guide. Use the disclosure arrow on a card for inline details.
+      </p>
+      <div id="overviewMap" class="overview-map"></div>
+    </section>
+
+    <section class="board" aria-labelledby="boardHeading">
+      <div class="row-head row-head--tight board__head">
+        <h2 id="boardHeading">Syntax-First Topic Board</h2>
+        <span class="pill">Quick summary first, deeper guide on click</span>
+      </div>
+      <div id="chapterBoard" class="chapter-board"></div>
+      <div id="emptyState" class="panel empty" hidden>
+        <h3>No concepts match your filters</h3>
+        <p>Try clearing tags, selecting more chapters, or using a broader search term.</p>
+      </div>
+    </section>
+
+    <aside id="focusPanel" class="focus-panel" aria-labelledby="focusTitle" aria-hidden="true">
+      <div class="focus-panel__backdrop" data-close-focus></div>
+      <section class="focus-panel__sheet panel" role="dialog" aria-modal="false">
+        <div class="focus-panel__head">
+          <div>
+            <p id="focusChapter" class="eyebrow"></p>
+            <h2 id="focusTitle">Select a concept</h2>
+          </div>
+          <button id="closeFocusBtn" class="icon-btn" type="button" aria-label="Close guide">✕</button>
+        </div>
+        <div id="focusContent" class="focus-panel__content">
+          <p class="muted">Click a concept card to see a deeper explanation here.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="shell footer">
+    <p>
+      Built as a static site for easy GitHub Pages deployment. All content is organized from the topics covered in your uploaded
+      <em>Python for Data Analysis</em> Chapter 2-10 PDFs.
+    </p>
+  </footer>
+
+  <noscript>
+    <div class="shell panel" style="margin-bottom:2rem;">
+      <p>This site needs JavaScript enabled to render the interactive concept atlas.</p>
+    </div>
+  </noscript>
+</body>
+</html>
